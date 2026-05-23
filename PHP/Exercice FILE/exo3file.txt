@@ -1,0 +1,28 @@
+3. Soit une file d’attente de listes monodirectionnelles d’entiers, écrire un sous-programme qui 
+détermine la liste monodirectionnelle qui contient le plus de nombres premiers. 
+
+Type FILISTE = ↑Structure
+DEBUT
+    info : LME   
+    suiv : FILISTE
+FIN
+
+Var Tete, Queue : FILISTE
+
+fonction listeMax(tete,queue:file):entier
+Lcour,LMax:LME
+nbr,Max:entier
+DEBUT
+LMax<-Nil
+nbr<-0
+tantque filevide(T,Q)=FAUX faire
+ defiler(T,Q,Lcour)
+  nbr<-NbrPremiers(Lcour)
+  si nbr<-Max
+    Max<-nbr
+    LMax<-Lcour
+  fsi
+ftanque
+retouner LMax
+
+FIN

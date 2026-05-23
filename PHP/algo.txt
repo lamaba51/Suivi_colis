@@ -1,0 +1,45 @@
+fonction premier(n:entier):Booleen
+var i,cpt:entier
+Debut
+i<-1
+cpt<-0
+Tanque (i<=n) faire 
+ si (n mod i=0) alors
+   cpt<-cpt+1
+  fsi
+  i<-i+1 
+ftanque
+si (cpt=2) alors 
+retouner vrai
+sinon
+retouner faux
+----------------------------------------------------------------------------------------------
+fonction Parfait(n:entier):Booleen
+var i,s:entier
+Debut
+i<-1
+s<-0
+
+Tanque (i<=n-1) faire 
+ si (n mod i=0) alors
+   s<-s+i
+  fsi
+  i<-i+1 
+ftanque
+si (s=n) alors 
+retouner vrai
+sinon
+retouner faux
+fin
+---------------------------------------------------------------------------------------
+fonction carre(n:entier):Booleen
+var racine:entier
+Debut
+racine<-entier(sqrt(n))
+ si (racine * racine=n) alors
+  retouner vrai
+  sinon
+  retouner faux
+ fsi
+
+fin

@@ -1,0 +1,15 @@
+EXERCICE 2 :   
+Ecrire un sous-programme qui reçoit une liste monodirectionnelle d’entiers. Le programme 
+remplace toutes les valeurs égales à VAL par DVAL. VAL et DVAL sont reçus en paramètres. ↑
+
+Procedure remplacer(tete:VAL,DVAL:entier)
+var PP:LME
+Debut
+PP<-tete
+tantque PP<>Nil faire
+  SI PP↑.info= VAL
+    PP↑.info<-DVAL
+  fsi
+PP↑.Suiv
+ftanque
+fin

@@ -1,0 +1,45 @@
+EXERCICE 4 :  
+Soit une liste monodirectionnelle de produits. 
+✓ Écrire un sous-programme qui recoit la liste mono de produits puis détermine le 
+montant total en stock des produits.  
+✓ Ecrire un sous-programme qui recoit la liste mono de produits puis retourne le 
+produit le plus cher.  
+Un produit est caractérisé par son code, son libellé, son prix et sa quantité en stock. 
+
+type Produits=Structure
+Debut
+  code:entier
+  libelle:xhaine 
+  prix :reel
+  quantite:reel
+fin 
+type LMP=↑Structure
+  Debut
+     info:Produits
+     Suiv:LMP
+  Fin
+Var p:produit
+var PP
+Procedure (tete:LMP,total:reel)
+Debut
+total<-0
+PP<-tete
+tantque PP<>Nil faire
+ total<-total+(PP↑.info.quantite*PP↑.info.prix) 
+ftanque
+PP<-PP↑.suiv
+fin
+FONCTION pluscher (tete:LMP):reel
+var Max:entier
+Debut
+PP<-tete
+tantque PP<> Nil faire
+ SI PP↑.info.prix>Max.prix alors 
+   Max<-PP↑.info
+  fsi
+ PP<-PP↑.Suiv
+ftanque
+ fin
+
+
+

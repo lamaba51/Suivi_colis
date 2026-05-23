@@ -1,0 +1,23 @@
+ exercice1
+Créer une liste de N nombres (saisie utilisateur)
+Procedure creer(tete:LME)
+var PP,PP,tete:LME
+x,n,i:entier
+Debut
+tete<-Nil
+lire(n)
+pour i<1 a n faire
+ allouer (PC)
+ PC↑.info<-x
+ PC↑.Suiv<-Nil
+ SI tete = NIL alors
+  tete<-PC
+  PP<-PC
+  sinon
+  PP↑.suiv<-PC
+  PP<-PC
+  fsi
+fpour
+Fin
+
+exercice 2

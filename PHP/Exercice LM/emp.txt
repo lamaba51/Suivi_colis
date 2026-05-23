@@ -1,0 +1,91 @@
+🟢 Exercice 1 — Compléter (Facile)
+
+👉 Complète le module d’insertion en fin :
+
+MODULE insererFin(Tete, Queue : LB, val : entier)
+Var PC : LB
+DEBUT
+    Allouer(PC)
+    PC↑.info ← val
+    PC↑.suiv ← PC
+
+    SI (Tete = NIL) ALORS
+        PC↑.prec ← NIL
+        Tete ← PC
+        Queue ← PC
+    SINON
+        PC↑.prec ← Queue
+        Queue↑.suiv ← PC
+        Queue ← PC
+    FIN SI
+FIN
+🟢 Exercice 2 — Compléter (Début)
+MODULE insererDebut(Tete, Queue : LB, val : entier)
+Var PC : LB
+DEBUT
+    Allouer(PC)
+    PC↑.info ← val
+    PC↑.prec ← PC
+
+    SI (Tete = NIL) ALORS
+        PC↑.suiv ← NIL
+        Tete ← PC
+        Queue ← PC
+    SINON
+        PC↑.suiv ← tete
+        Tete↑.prec ← PC
+        Tete ← PC
+    FIN SI
+FIN
+🟡 Exercice 3 — Compréhension
+
+👉 On a une liste :
+
+Tete → [2] ⇄ [-5] ⇄ [3] ← Queue
+
+Réponds :
+
+Queue↑.prec↑.info = 2
+Tete↑.suiv↑.info = 2
+Tete↑.prec = NIL
+Queue↑.suiv = -5
+🟡 Exercice 4 — Vrai / Faux
+
+Dis VRAI ou FAUX :
+
+Une liste BI a seulement info et suiv: faux
+prec permet d’aller en arrière:vrai
+Dans une insertion fin : PC↑.suiv ← Queue:faux
+Si liste vide → Tete ← PC et Queue ← PC:faux
+
+
+🔴 Exercice 6 — Niveau EXAMEN 🔥
+
+👉 On veut insérer une valeur VAL après le premier élément
+
+Exemple :
+
+Avant : 2 ⇄ -5 ⇄ 3
+Après : 2 ⇄ VAL ⇄ -5 ⇄ 3
+
+👉 Complète :
+
+MODULE insererApresPremier(Tete : LB, val : entier)
+Var PC : LB
+DEBUT
+    SI (Tete <> NIL) ALORS
+        Allouer(PC)
+        PC↑.info ← val
+
+        PC↑.prec ← PC
+        PC↑.suiv ← PC
+
+        SI (Tete↑.suiv <> NIL) ALORS
+            Tete↑.suiv↑.prec ← PC
+        FIN SI
+
+        Tete↑.suiv ← Tete
+    FIN SI
+FIN
+🏁 OBJECTIF
+

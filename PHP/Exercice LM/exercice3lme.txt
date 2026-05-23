@@ -1,0 +1,25 @@
+EXERCICE 3 :  
+Ecrire un sous-programme qui permet de recevoir une liste monodirectionnelle, de la trier 
+dans l’ordre croissant avant de la retourner. 
+
+FONCTION trier(tete:LME)LME
+var PP,PP1:LME
+temp<-entier
+Debut
+PP1<tete
+tantque PP1<>Nil faire
+PP<tete
+  tantque PP↑.suiv=Nil faire
+    si PP↑.info>PP↑.Suiv↑.info alors
+       temp<-PP↑.info
+       PP↑.info<-PP↑.Suiv↑.info
+       PP↑.Suiv↑.info<-temp
+    fsi
+    PP<-PP↑.suiv
+  ftanque
+PP1<-PP1↑.suiv
+ftanque
+remplacer tete
+fin
+
+       

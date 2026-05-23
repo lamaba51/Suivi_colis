@@ -1,0 +1,57 @@
+EXERCICE 6 :  
+Soient un fichier d’employés et une liste monodirectionnelle d’employés. Ecrire un sous
+programme qui recoit le fichier et la liste mono puis transfère dans un tableau tous les 
+employés de la liste mono qui ne sont pas dans le fichier. Un employé est caractérisé par son 
+matricule, son nom, son prénom, son service et son salaire.
+
+type employé=Structure
+Debut
+
+  matricule,salaire:entier
+  nom,prénom,service:chaine
+
+Fin
+type Femp = fichier employe
+organisation :sequentielle
+
+type LME =↑Structure
+ Debut
+  info:employe
+  suiv:LME
+ Fin
+CONST Max =100
+type tab= tableau[1..Max]de employe
+Fe:Femp
+T:tab
+tete:LME
+n:entier
+
+FONCTION chercher(Fe:Femp,mat:entier)booleen
+var e:employe
+trouve:booleen
+Debut
+trouve<-faux
+OUVRIR (fe)LECTURE
+lire(Fe,e)
+TANTQUE (EOF(Fe)=non et trouve=faux) faire
+  si e.matricule=mat ALORS
+    trouve<-vrai
+  FSI
+  lire(fe,e)
+FTANTQUE
+fermer (fe)
+retourner trouve
+Fin
+PROCEDURE transferer(tete:LME,Fe:Femp,T:tab,cpt:entier)
+var PP:LME
+Debut
+pp<-tete
+cpt<-0
+TANTQUE PP<>NIL
+  si chercher(PP↑.info.matricule=faux) faire
+    cpt<-cpt+1
+    tab[cpt]<-PP↑.info
+  FSI
+  PP<-PP↑.suiv
+FTANTQUE
+Fin

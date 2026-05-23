@@ -1,0 +1,16 @@
+1. Soit une file d’attente d’entiers, écrire un sous-programme qui détermine le nombre de nombres 
+premiers de la file d’attente.  
+
+fonction NbrPremiers(Tete,Queue:file):entier
+var val,nbr:entier
+Debut
+nbr<-0
+Tanque (filevide(Tete,Queue)=faux) faire
+   defiler(tete,queue,val)
+  si (premier(val)=vrai) alors
+     nbr<-nbr+1
+  fsi
+ftanque
+retouner nbr
+fin
+fin

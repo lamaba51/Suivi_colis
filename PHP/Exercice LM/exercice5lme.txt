@@ -1,0 +1,85 @@
+EXERCICE 5 :   
+Soit une liste monodirectionnelle d’étudiants. Ecrire un sous-programme qui crée deux 
+nouvelles listes monodirectionnelles. L’une contient les étudiants ayant la moyenne et l’autre 
+les étudiants n’ayant pas la moyenne. Un étudiant est caractérisé par son matricule, son nom, 
+son prénom, sa classe et un tableau de 5 matières. Une matière est caractérisée par son nom 
+(chaine), sa note (réel) et son coefficient (entier).
+
+type matiere=Structure
+ Debut
+nom chaine:
+note :réel
+coefficient :entier
+ fin
+
+type Etudiant=Structure
+ Debut
+    matricule:entier
+    nom,prénom,classe:chaine
+    tableau [1..5]matières 
+ fin
+
+type LME=↑Structure
+Debut
+ info:Etudiant
+ suiv:LME
+fin
+var t:tableau
+e:Etudiant
+FONCTION moyenne(tete:LME)LME
+var i:entier
+total,s:reel
+Debut 
+total<-0
+s<-0
+
+pour 1 <- 1 a 5 faire
+
+  s<-s+(e.matricule[i].note*e.matricule[i].coefficient)
+   total<-total+e.matricule[i].coefficient
+     si total <>0 alors
+     recevoir s/total
+     sinon 
+     retourner 0
+    
+fin
+
+Procedure creer(tete:LME,ADMIS,Recaler:LME)
+var PP,PAd,PNAd:LME
+moy:reel
+Debut
+PAd<-Nil
+PNAd<-Nil
+ADMIS <-Nil
+Recaler<-Nil
+
+PP<tete
+tantque PP<>Nil faire
+  moy<- moyenne(PP↑.info)
+  ALLOUER PC
+  PC↑.info<-PP↑.info
+  PC↑.suiv<-Nil
+   
+   si moy >=10 alors
+     si admis=Nil alors
+       admis<-PC
+       PAd<-PC
+      sinon
+      PAd↑.Suiv<-PC
+      PAd<-PC
+    FSI
+    SINON
+     si Recaler=NIL alors
+      Recaler<-PC
+      PNAd<-PC
+      SINON
+      PNAd↑.suiv<-PC
+      PNAd<-PC
+      fsi
+    fsi
+   PP<PP↑.suiv
+ftanque
+fin
+
+
+

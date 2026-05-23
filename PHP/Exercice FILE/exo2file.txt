@@ -1,0 +1,21 @@
+2. Soient une file d’attente réalisée sous la forme d’un pointeur d’entiers et une liste 
+monodirectionnelle d’entiers, écrire un sous-programme qui détermine et affiche le nombre de 
+présence de chaque valeur de la file dans la liste.  
+
+procedure(D:tete,queue;file)
+          (R:TeteM:LM)
+var PP:LM
+Var nbr,val:entier
+Debut
+Tanque (filevide(tete,queue)=faux) faire
+   defiler (tete,queue,val)
+PP<-TeteM
+nbr<-0
+   Tanque (PP<>NIL) faire
+      SI PP↑.info<-val
+        nbr<nbr+1
+      fsi
+    PP<-PP↑.suiv
+    ftanque  
+    retouner nbr
+fin 

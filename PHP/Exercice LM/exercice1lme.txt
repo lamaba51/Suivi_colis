@@ -1,0 +1,38 @@
+EXERCICE 1 :  
+Ecrire un sous-programme qui reçoit une liste monodirectionnelle d’entiers puis retourne le 
+nombre de nombres premiers de la liste mono.  
+
+
+FONCTION premier(n:entier)BOOLEEN
+var i,cpt:entier
+Debut
+cpt<-0
+i<-1
+tantque (i<=n)faire
+ si (n mod i=0) alors
+ cpt<-cpt +1
+ fsi
+ i<-i+1
+ ftanque
+ si (cpt = 2) alors
+  retourner vrai
+  sinon
+  retourner faux
+ fsi
+
+Fin
+
+FONCTION NBRPREMIER(tete:LME):entier
+var pp:LME
+var nbr:entier
+Debut
+PP<-tete
+nbr<-0
+tantque (PP <> Nil) faire
+ si (PREMIER(PP↑.info)=vrai) alors
+  nbr<-nbr+1
+ fsi
+ PP<-PP↑.suiv
+ftanque
+Retourner nbr
+Fin

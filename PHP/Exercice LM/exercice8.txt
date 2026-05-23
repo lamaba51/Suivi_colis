@@ -1,0 +1,69 @@
+EXERCICE 8 : 
+Ecrire un sous-programme qui recoit une liste monodirectionnelle d’entiers puis insère la 
+valeur entière VAL à la position POS de la liste mono. VAL et POS sont passés en paramètres 
+au sous-programme. 
+
+
+
+PROCEDURE insererPosition(VAR tete : LME, VAL : entier, POS : entier)
+Var 
+    PP, PC : LME
+    i : entier
+
+Debut
+    // créer le nouveau noeud
+    ALLOUER(PC)
+    PC↑.info <- VAL
+    PC↑.suiv <- NIL
+
+    // cas 1 : insertion en tête
+    SI (POS = 1) ALORS
+        PC↑.suiv <- tete
+        tete <- PC
+    SINON
+
+        PP <- tete
+        i <- 1
+
+        // avancer jusqu'à la position POS-1
+        TANTQUE (PP <> NIL ET i < POS-1) FAIRE
+            PP <- PP↑.suiv
+            i <- i + 1
+        FTANTQUE
+
+        // si position valide
+        SI (PP <> NIL) ALORS
+            PC↑.suiv <- PP↑.suiv
+            PP↑.suiv <- PC
+        SINON
+            Ecrire("Position invalide")
+        FSI
+
+    FSI
+Fin
+
+######ajouter a la fin 
+
+PROCEDURE ajouterFin(VAR tete : LME, VAL : entier)
+Var 
+    PP, PC : LME
+
+Debut
+    ALLOUER(PC)
+    PC↑.info <- VAL
+    PC↑.suiv <- NIL
+
+    // cas liste vide
+    SI (tete = NIL) ALORS
+        tete <- PC
+    SINON
+        PP <- tete
+
+        // aller au dernier
+        TANTQUE (PP↑.suiv <> NIL) FAIRE
+            PP <- PP↑.suiv
+        FTANTQUE
+
+        PP↑.suiv <- PC
+    FSI
+Fin

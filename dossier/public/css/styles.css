@@ -1,0 +1,89 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #ffffff;
+    color: #000000;
+    margin: 0;
+    padding: 0;
+}
+
+.bg-primary, .bg-secondary, .bg-success, .bg-danger, 
+.bg-warning, .bg-info, .bg-light, .bg-dark,
+.text-primary, .text-secondary, .text-success, 
+.text-danger, .text-warning, .text-info,
+.btn-primary, .btn-secondary, .btn-success, 
+.btn-danger, .btn-warning, .btn-info {
+    background-color: #000000 !important;
+    color: #ffffff !important;
+    border-color: #000000 !important;
+}
+
+.navbar {
+    background-color: #000000 !important;
+}
+
+.sidebar {
+    background-color: #000000 !important;
+    color: #ffffff !important;
+}
+
+.sidebar a {
+    color: #ffffff !important;
+}
+
+.sidebar a:hover {
+    background-color: #222222 !important;
+}
+
+table {
+    border-collapse: collapse;
+    border: 2px solid #000000;
+    background-color: #ffffff;
+}
+
+table th {
+    background-color: #000000;
+    color: #ffffff;
+    padding: 10px;
+    border: 1px solid #000000;
+}
+
+table td {
+    padding: 8px;
+    border: 1px solid #000000;
+}
+
+input, select, textarea {
+    border: 1px solid #000000;
+    padding: 8px;
+}
+
+button, .btn {
+    background-color: #000000;
+    color: #ffffff;
+    border: 1px solid #000000;
+    padding: 10px 20px;
+}
+
+.card {
+    border: 2px solid #000000;
+    background-color: #ffffff;
+}
+
+.card-header {
+    background-color: #f0f0f0;
+    border-bottom: 2px solid #000000;
+}
+
+.badge {
+    background-color: #000000 !important;
+    color: #ffffff !important;
+}
+
+* {
+    box-shadow: none !important;
+    border-radius: 0 !important;
+}
